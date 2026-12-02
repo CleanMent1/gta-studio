@@ -1,0 +1,15 @@
+[package]
+name = "gta-formats"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+rayon.workspace = true
+walkdir = "2"
+symphonia = { version = "0.5", default-features = false, features = ["mp3", "ogg", "vorbis", "wav", "pcm", "flac", "aac", "isomp4", "adpcm", "aiff"] }
+rw-core = { path = "../rw-core" }
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "gta-engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+rayon.workspace = true
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "tga", "tiff", "webp"] }
+ureq = "2"
+ab_glyph = "0.2"
+rw-core = { path = "../rw-core" }
+gta-formats = { path = "../gta-formats" }

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+src-tauri/gen/schemas/
+*.log
+
+# builds: the .exe and installers are published as GitHub Release assets
+*.exe
+*.msi
+
+# game files and test mods belong to their owners
+/modloader/
