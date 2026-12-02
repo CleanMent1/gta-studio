@@ -115,6 +115,24 @@ export const App: React.FC = () => {
           <Stat value=".bak" label={t.stats.originals} />
         </section>
 
+        {t.video.youtubeId && (
+          <section className="section wrap" id="video">
+            <h2>{t.video.title}</h2>
+            <p className="sub">{t.video.sub}</p>
+            <div className="video-frame">
+              <iframe
+                key={t.video.youtubeId}
+                src={`https://www.youtube-nocookie.com/embed/${t.video.youtubeId}`}
+                title={t.video.title}
+                loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </section>
+        )}
+
         <section className="section wrap" id="why">
           <h2>{t.why.title}</h2>
           <p className="sub">{t.why.sub}</p>

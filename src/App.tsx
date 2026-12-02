@@ -81,6 +81,7 @@ import { HomeView, type HomeTool } from "./components/HomeView";
 import { DirectorModeView } from "./components/DirectorModeView";
 import { EffectsStudioView } from "./components/EffectsStudioView";
 import { ModLoaderInstallModal } from "./components/ModLoaderInstallModal";
+import { UpdateNotice } from "./components/UpdateNotice";
 import { GameWriteConfirmHost, confirmGameWrite } from "./lib/gameWriteConfirm";
 import { HistoryView } from "./components/HistoryView";
 import { ModLoaderManagerView } from "./components/ModLoaderManagerView";
@@ -2170,6 +2171,8 @@ export function App() {
       )}
 
       <GameWriteConfirmHost onOpenBackups={() => setActiveTab("history")} />
+
+      <UpdateNotice />
 
       {modloaderPrompt && (
         <ModLoaderInstallModal

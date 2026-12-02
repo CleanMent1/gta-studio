@@ -383,6 +383,10 @@ pub fn run() {
             rig_inspect_external_character,
             rig_convert_external_character,
             rig_overlay_skin_onto_current,
+            // App updates from the official GitHub releases
+            commands::update_commands::app_install_kind,
+            commands::update_commands::app_open_release_page,
+            commands::update_commands::app_update_install,
         ])
         .run(tauri::generate_context!())
         .expect("error while running GTA Studio");

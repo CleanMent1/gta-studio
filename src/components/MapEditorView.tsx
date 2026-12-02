@@ -113,6 +113,28 @@ function iplQuatToThree(rot: [number, number, number, number]): THREE.Quaternion
   return new THREE.Quaternion(-rot[0], -rot[1], -rot[2], rot[3]).normalize();
 }
 
+/**
+ * World-space bounds of the shown meshes under `root` (the root's own visibility is ignored).
+ * Skips the preview outline, sprites and lights so only real geometry decides placement.
+ */
+function meshBounds(root: THREE.Object3D): THREE.Box3 {
+  root.updateWorldMatrix(true, true);
+  const box = new THREE.Box3();
+  const part = new THREE.Box3();
+  const visit = (o: THREE.Object3D) => {
+    if (o !== root && !o.visible) return;
+    const mesh = o as THREE.Mesh;
+    if (mesh.isMesh && !o.userData?.ghostOutline) {
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      const bb = mesh.geometry.boundingBox;
+      if (bb && !bb.isEmpty()) box.union(part.copy(bb).applyMatrix4(mesh.matrixWorld));
+    }
+    for (const child of o.children) visit(child);
+  };
+  visit(root);
+  return box;
+}
+
 /** Convert Three.js Quaternion back to GTA IPL quaternion `[qx, qy, qz, qw]`. */
 function threeQuatToIpl(q: THREE.Quaternion): [number, number, number, number] {
   const n = q.clone().normalize();
@@ -727,8 +749,7 @@ export function MapEditorView({
       const over = (owner?.userData?.modelName as string | undefined) ?? null;
       ghost.visible = true;
       ghost.position.set(hit.point.x, -hit.point.z, hit.point.y);
-      ghostRoot.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(ghost);
+      const box = meshBounds(ghost);
       let pos: [number, number, number] = [hit.point.x, -hit.point.z, hit.point.y];
       if (!box.isEmpty()) {
         const pivot = ghost.getWorldPosition(new THREE.Vector3());
@@ -875,8 +896,7 @@ export function MapEditorView({
         let newY = -topHit.point.z;
         let newZ = topHit.point.y;
         if (selectedObj) {
-          mapRoot.updateMatrixWorld(true);
-          const objBox = new THREE.Box3().setFromObject(selectedObj);
+          const objBox = meshBounds(selectedObj);
           if (!objBox.isEmpty()) {
             const worldPivot = new THREE.Vector3();
             selectedObj.getWorldPosition(worldPivot);
@@ -1411,12 +1431,18 @@ export function MapEditorView({
         mesh.material = Array.isArray(mesh.material) ? mesh.material.map(make) : make(mesh.material);
         mesh.renderOrder = 10;
       });
-      // Outline of the preview's bounds.
-      const bounds = new THREE.Box3().setFromObject(ghost);
-      if (!bounds.isEmpty()) {
-        ghost.updateMatrixWorld(true);
-        const inv = new THREE.Matrix4().copy(ghost.matrixWorld).invert();
-        const local = bounds.clone().applyMatrix4(inv);
+      // Outline of the preview's bounds, measured in the object's own frame.
+      const keepPos = ghost.position.clone();
+      const keepQuat = ghost.quaternion.clone();
+      const keepScale = ghost.scale.clone();
+      ghost.position.set(0, 0, 0);
+      ghost.quaternion.identity();
+      ghost.scale.set(1, 1, 1);
+      const local = meshBounds(ghost);
+      ghost.position.copy(keepPos);
+      ghost.quaternion.copy(keepQuat);
+      ghost.scale.copy(keepScale);
+      if (!local.isEmpty()) {
         const size = local.getSize(new THREE.Vector3());
         const center = local.getCenter(new THREE.Vector3());
         const edgesMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9, depthTest: false });

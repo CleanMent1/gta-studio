@@ -5172,7 +5172,16 @@
   "ArtCraft → ModLoader": "ArtCraft → ModLoader",
   "O GTA Studio usa os arquivos do seu GTA San Andreas instalado. Para ver as regiões do mapa e as miniaturas 3D, clique em": "GTA Studio uses the files from your installed GTA San Andreas. To see the map regions and 3D thumbnails, click",
   "Pasta do GTA desconectada": "GTA folder disconnected",
-  "GTA San Andreas (pasta do jogo não conectada)": "GTA San Andreas (game folder not connected)"
+  "GTA San Andreas (pasta do jogo não conectada)": "GTA San Andreas (game folder not connected)",
+  "Nova versão disponível": "New version available",
+  "Você está usando a versão": "You are using version",
+  "Você está usando a versão portátil. A página da nova versão será aberta no navegador para você baixar.": "You are using the portable version. The new version's page will open in your browser so you can download it.",
+  "O instalador da nova versão será baixado e aberto. O GTA Studio fecha para a atualização ser instalada.": "The new version's installer will be downloaded and opened. GTA Studio closes so the update can be installed.",
+  "Pular esta versão": "Skip this version",
+  "Atualizar agora": "Update now",
+  "Baixando atualização…": "Downloading update…",
+  "Endereço de atualização inválido.": "Invalid update address.",
+  "O arquivo baixado da atualização está incompleto.": "The downloaded update file is incomplete."
  },
  "templates": {
   ", {0} ajuste(s) automático(s)": ", {0} automatic adjustment(s)",

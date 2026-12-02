@@ -19,5 +19,6 @@ pub mod region_commands;
 pub mod rig_commands;
 pub mod savegame_commands;
 pub mod txd_commands;
+pub mod update_commands;
 pub mod viewport_commands;
 pub mod fx_commands;

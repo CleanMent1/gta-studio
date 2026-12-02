@@ -22,6 +22,8 @@ export interface Texts {
   nav: { features: string; safe: string; ai: string; start: string; download: string; github: string; language: string };
   hero: { eyebrow: string; title1: string; title2: string; sub: string; download: string; github: string; note: string };
   stats: { tools: string; mcp: string; langs: string; originals: string };
+  /** Presentation video in this language (YouTube id); null hides the section. */
+  video: { title: string; sub: string; youtubeId: string | null };
   why: { title: string; sub: string; items: { title: string; text: string }[] };
   features: { title: string; sub: string; toolbar: string; zoom: string };
   groups: Record<GroupId, string>;
@@ -50,6 +52,7 @@ const en: Texts = {
     note: "Windows 10/11 x64 · English, Português, Español, Русский",
   },
   stats: { tools: "tools in one app", mcp: "studio tools for AI agents", langs: "interface languages", originals: "copy kept on every direct save into the game" },
+  video: { title: "See it in action", sub: "A tour of GTA Studio's tools, from IMG and TXD to the map, savegames and Director Mode.", youtubeId: "-M0C-87tN8o" },
   why: {
     title: "Why GTA Studio?",
     sub: "San Andreas modding still runs on a toolbox of 15–20 year-old programs. GTA Studio puts the whole workflow in a single modern app, built around how the community mods today.",
@@ -144,6 +147,7 @@ const pt: Texts = {
     note: "Windows 10/11 x64 · English, Português, Español, Русский",
   },
   stats: { tools: "ferramentas num só programa", mcp: "ferramentas do estúdio para agentes de IA", langs: "idiomas na interface", originals: "guardado a cada vez que você salva direto no jogo" },
+  video: { title: "Veja funcionando", sub: "Um tour pelas ferramentas do GTA Studio, do IMG e TXD ao mapa, aos saves e ao Modo Diretor.", youtubeId: "8tHPfEtYjMg" },
   why: {
     title: "Por que o GTA Studio?",
     sub: "O modding do San Andreas ainda depende de uma caixa de ferramentas com programas de 15 a 20 anos. O GTA Studio junta todo esse trabalho num só programa moderno, feito do jeito que a comunidade faz mods hoje.",
@@ -238,6 +242,7 @@ const es: Texts = {
     note: "Windows 10/11 x64 · English, Português, Español, Русский",
   },
   stats: { tools: "herramientas en un solo programa", mcp: "herramientas del estudio para agentes de IA", langs: "idiomas de la interfaz", originals: "guardado cada vez que guardas directo en el juego" },
+  video: { title: "Míralo en acción", sub: "Un recorrido por las herramientas de GTA Studio, del IMG y TXD al mapa, las partidas guardadas y el Modo director.", youtubeId: "uIqaA93xRs0" },
   why: {
     title: "¿Por qué GTA Studio?",
     sub: "El modding de San Andreas todavía depende de programas de hace 15 a 20 años. GTA Studio reúne todo el trabajo en un solo programa moderno, pensado para cómo la comunidad hace mods hoy.",
@@ -332,6 +337,7 @@ const ru: Texts = {
     note: "Windows 10/11 x64 · English, Português, Español, Русский",
   },
   stats: { tools: "инструментов в одной программе", mcp: "инструментов студии для ИИ-агентов", langs: "языка интерфейса", originals: "сохраняется при каждой прямой записи в игру" },
+  video: { title: "Посмотрите в работе", sub: "Обзор инструментов GTA Studio: от IMG и TXD до карты, сохранений и режима режиссёра.", youtubeId: "kkqbInahcZQ" },
   why: {
     title: "Зачем GTA Studio?",
     sub: "Моддинг San Andreas до сих пор держится на наборе программ 15–20-летней давности. GTA Studio собирает всю работу в одной современной программе, сделанной так, как моддеры работают сегодня.",
