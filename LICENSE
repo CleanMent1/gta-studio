@@ -17,6 +17,22 @@ This additional permission covers only the licensor's rights in the software. It
 
 You may not remove the Required Notice above or present the software, or a modified version of it, as your own work. Modified versions must state that they are based on GTA Studio by CleanMent1.
 
+## Additional Permission: Mod Sites and Mirrors
+
+Websites, including mod sites supported by advertising, may host and offer the software for download, provided that:
+
+- a free download is always available. A site-wide premium option offered for every download on the site (such as a faster download or an ad-free membership) is allowed, but GTA Studio must never be locked behind a payment and no fee may be charged specifically for it;
+- the files offered are the unmodified official release files (the .zip or .exe published at https://github.com/CleanMent1/gta-studio/releases), not repackaged, re-compressed or bundled with any other software, installer, downloader or adware;
+- the page credits GTA Studio by CleanMent1 and links to https://github.com/CleanMent1/gta-studio.
+
+## Prohibited Uses
+
+You may not create, publish or distribute a version of the software, modified or not, that contains malware, viruses, spyware, adware, cryptocurrency miners, credential stealers, backdoors or any other code that acts against the user or their computer, or that hides what it does. You may not distribute the software bundled with such code.
+
+Anyone redistributing GTA Studio as a ready-to-run program must use the unmodified official release files. A modified version must be clearly marked as unofficial, must not use the name "GTA Studio" alone or present itself as an official release, and is subject to all of the terms above.
+
+Any violation of this section ends your licenses immediately, without the 32-day period described under "Violations" below.
+
 ---
 
 # PolyForm Noncommercial License 1.0.0

@@ -137,7 +137,7 @@ Se agradecen reportes de errores, archivos que no abren, traducciones y pull req
 
 ## Licencia
 
-GTA Studio es gratuito para uso personal, hobby, educativo y otros usos sin fines comerciales. Puedes compartirlo y modificarlo, pero **no puedes vender el programa ni usarlo comercialmente**. **Lo que creas con él es tuyo**: videos, películas, directos y mods (texturas, mapas, vehículos, etc.) se pueden monetizar o vender libremente. Consulta el [LICENSE](LICENSE) ([PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)).
+GTA Studio es gratuito para uso personal, hobby, educativo y otros usos sin fines comerciales. Puedes compartirlo y modificarlo, pero **no puedes vender el programa ni usarlo comercialmente**. **Lo que creas con él es tuyo**: videos, películas, directos y mods (texturas, mapas, vehículos, etc.) se pueden monetizar o vender libremente. Los sitios de mods pueden alojar la descarga gratuita usando los archivos originales de las [Releases](https://github.com/CleanMent1/gta-studio/releases). Está prohibido publicar versiones con virus o cualquier código malicioso. Consulta el [LICENSE](LICENSE) ([PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)).
 
 ---
 
